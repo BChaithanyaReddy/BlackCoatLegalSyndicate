@@ -7,17 +7,18 @@
     <style>
         body {
             margin: 0;
-            font-family: Arial, sans-serif;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             color: #333;
-            background-color: #f9f9f9;
+            background-color: #f4f5f7;
         }
         header {
-            background-color: #000;
+            background-color: #1b1b1b;
             color: #fff;
             padding: 20px 40px;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
         }
         .logo-title {
             display: flex;
@@ -27,33 +28,67 @@
             width: 50px;
             height: 50px;
             margin-right: 15px;
+            border-radius: 50%;
+            object-fit: cover;
         }
         header h1 {
             margin: 0;
-            font-size: 24px;
+            font-size: 26px;
+            font-weight: 600;
         }
         nav a {
             color: #fff;
             text-decoration: none;
             margin-left: 20px;
-            font-weight: bold;
+            font-weight: 500;
+            transition: color 0.3s, text-decoration 0.3s;
         }
         nav a:hover {
+            color: #00aaff;
             text-decoration: underline;
         }
         .hero {
-            background-color: #222;
+            position: relative;
+            background: linear-gradient(135deg, #222, #1b1b1b);
             color: #fff;
             text-align: center;
-            padding: 100px 20px;
+            padding: 120px 20px;
+            border-bottom-left-radius: 20px;
+            border-bottom-right-radius: 20px;
+            overflow: hidden;
+        }
+        .hero .logo-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('BCLSlogo.jpg') center center / 150px 150px no-repeat;
+            opacity: 0.05;
+            animation: scrollLogo 20s linear infinite alternate;
+        }
+        @keyframes scrollLogo {
+            0% {
+                background-position: center top;
+            }
+            50% {
+                background-position: center center;
+            }
+            100% {
+                background-position: center bottom;
+            }
+        }
+        .hero h2, .hero p {
+            position: relative;
+            z-index: 1;
         }
         .hero h2 {
-            font-size: 36px;
+            font-size: 40px;
             margin-bottom: 20px;
         }
         .hero p {
             font-size: 18px;
-            max-width: 600px;
+            max-width: 700px;
             margin: 0 auto;
         }
         .section {
@@ -62,33 +97,36 @@
             margin: 0 auto;
         }
         .section h3 {
-            font-size: 28px;
+            font-size: 32px;
             margin-bottom: 20px;
-            color: #000;
+            color: #1b1b1b;
             text-align: center;
         }
         .section p, .section ul {
             font-size: 16px;
-            line-height: 1.6;
+            line-height: 1.8;
+            color: #555;
         }
         .section ul {
             list-style-type: disc;
-            padding-left: 20px;
+            padding-left: 25px;
         }
         .statistics {
             display: flex;
-            justify-content: space-around;
+            justify-content: center;
+            gap: 30px;
             flex-wrap: wrap;
-            gap: 20px;
-            text-align: center;
-            margin: 40px 0;
         }
         .stat {
             background-color: #fff;
-            padding: 20px;
+            padding: 25px 20px;
             width: 200px;
-            border-radius: 8px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        .stat:hover {
+            transform: translateY(-5px);
         }
         .stat img {
             width: 60px;
@@ -98,32 +136,43 @@
         .stat h4 {
             font-size: 24px;
             margin: 5px 0;
-            color: #000;
+            color: #1b1b1b;
         }
         .stat p {
             font-size: 14px;
-            color: #555;
+            color: #777;
             margin: 0;
         }
         .opportunity {
             display: flex;
             flex-wrap: wrap;
             gap: 20px;
+            justify-content: center;
         }
         .opportunity-item {
-            flex: 1 1 400px;
             background-color: #fff;
             border: 1px solid #ddd;
-            border-radius: 8px;
+            border-radius: 10px;
             overflow: hidden;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            width: 350px;
+        }
+        .opportunity-item:hover {
+            transform: translateY(-5px);
         }
         .opportunity-item img {
             width: 100%;
-            height: auto;
+            height: 200px;
+            object-fit: cover;
         }
         .opportunity-item .content {
             padding: 20px;
+        }
+        .opportunity-item h4 {
+            margin-top: 0;
+            font-size: 20px;
+            color: #1b1b1b;
         }
         .team {
             display: flex;
@@ -132,13 +181,16 @@
             justify-content: center;
         }
         .team-member {
-            flex: 1 1 200px;
-            max-width: 220px;
-            text-align: center;
             background: #fff;
-            border-radius: 8px;
+            border-radius: 10px;
             padding: 20px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            width: 200px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        .team-member:hover {
+            transform: translateY(-5px);
         }
         .team-member img {
             width: 120px;
@@ -150,19 +202,27 @@
         .team-member h4 {
             margin: 10px 0 5px;
             font-size: 18px;
-            color: #000;
+            color: #1b1b1b;
         }
         .team-member p {
             font-size: 14px;
-            color: #555;
+            color: #777;
+            margin: 0;
         }
         .contact {
-            background-color: #000;
+            background-color: #1b1b1b;
             color: #fff;
             text-align: center;
-            padding: 40px 20px;
+            padding: 50px 20px;
+            border-top-left-radius: 20px;
+            border-top-right-radius: 20px;
         }
         .contact a {
+            color: #00aaff;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .contact a:hover {
             color: #fff;
             text-decoration: underline;
         }
@@ -170,7 +230,7 @@
             text-align: center;
             padding: 20px;
             background-color: #111;
-            color: #ccc;
+            color: #aaa;
             font-size: 14px;
         }
     </style>
@@ -192,6 +252,7 @@
     </header>
 
     <section class="hero">
+        <div class="logo-bg"></div>
         <h2>Your Trusted Legal Advocate</h2>
         <p>Providing expert legal counsel and representation for individuals and businesses. Integrity, experience, and commitment are at the core of our practice.</p>
     </section>
@@ -203,20 +264,20 @@
 
     <section id="statistics" class="section">
         <div class="statistics">
-                       <div class="stat">
+            <div class="stat">
                 <img src="cases2.jpg" alt="Solved Cases">
                 <h4>50K+</h4>
-                <p>SOLVED CASES</p>
+                <p>Solved Cases</p>
             </div>
             <div class="stat">
                 <img src="cases3.jpg" alt="Trusted Clients">
                 <h4>123+</h4>
-                <p>TRUSTED CLIENTS</p>
+                <p>Trusted Clients</p>
             </div>
             <div class="stat">
                 <img src="cases1.jpg" alt="Legal Way">
                 <h4>100%</h4>
-                <p>LEGAL WAY</p>
+                <p>Legal Way</p>
             </div>
         </div>
     </section>
@@ -260,10 +321,10 @@
         <div class="team">
             <div class="team-member">
                 <img src="sachin.jpg" alt="Attorney 1">
-                <h4>Adv.Sachin Nagaraj</h4>
+                <h4>Adv. Sachin Nagaraj</h4>
                 <p>Senior Litigator</p>
             </div>
-                               </div>
+        </div>
     </section>
 
     <section id="contact" class="contact">
