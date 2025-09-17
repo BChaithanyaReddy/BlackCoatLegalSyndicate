@@ -19,6 +19,7 @@
             justify-content: space-between;
             align-items: center;
             box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            position: relative;
         }
         .logo-title {
             display: flex;
@@ -36,17 +37,51 @@
             font-size: 26px;
             font-weight: 600;
         }
+        nav {
+            display: none;
+            position: absolute;
+            top: 70px;
+            right: 20px;
+            background-color: #1b1b1b;
+            flex-direction: column;
+            width: 200px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
         nav a {
             color: #fff;
             text-decoration: none;
-            margin-left: 20px;
-            font-weight: 500;
-            transition: color 0.3s, text-decoration 0.3s;
+            padding: 12px 20px;
+            border-bottom: 1px solid #333;
+            transition: background-color 0.3s;
         }
         nav a:hover {
-            color: #00aaff;
-            text-decoration: underline;
+            background-color: #333;
         }
+        nav.show {
+            display: flex;
+        }
+        .hamburger {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+            background-color: #00aaff;
+            padding: 10px;
+            border-radius: 8px;
+        }
+        .hamburger div {
+            width: 25px;
+            height: 3px;
+            background-color: #fff;
+            margin: 4px 0;
+            transition: 0.4s;
+        }
+        /* Hero section */
         .hero {
             position: relative;
             background: linear-gradient(135deg, #222, #1b1b1b);
@@ -91,6 +126,7 @@
             max-width: 700px;
             margin: 0 auto;
         }
+        /* Sections styling */
         .section {
             padding: 60px 20px;
             max-width: 1000px;
@@ -111,6 +147,7 @@
             list-style-type: disc;
             padding-left: 25px;
         }
+        /* Statistics styling */
         .statistics {
             display: flex;
             justify-content: center;
@@ -143,6 +180,7 @@
             color: #777;
             margin: 0;
         }
+        /* Opportunities styling */
         .opportunity {
             display: flex;
             flex-wrap: wrap;
@@ -174,6 +212,7 @@
             font-size: 20px;
             color: #1b1b1b;
         }
+        /* Team styling */
         .team {
             display: flex;
             flex-wrap: wrap;
@@ -209,6 +248,7 @@
             color: #777;
             margin: 0;
         }
+        /* Contact styling */
         .contact {
             background-color: #1b1b1b;
             color: #fff;
@@ -226,6 +266,7 @@
             color: #fff;
             text-decoration: underline;
         }
+        /* Footer styling */
         footer {
             text-align: center;
             padding: 20px;
@@ -241,7 +282,7 @@
             <img src="BCLSlogo.jpg" alt="Logo">
             <h1>Black Coat Legal Syndicate</h1>
         </div>
-        <nav>
+        <nav id="nav-menu">
             <a href="#about">About</a>
             <a href="#statistics">Statistics</a>
             <a href="#services">Services</a>
@@ -249,6 +290,11 @@
             <a href="#team">Team</a>
             <a href="#contact">Contact</a>
         </nav>
+        <div class="hamburger" id="hamburger">
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
     </header>
 
     <section class="hero">
@@ -337,5 +383,14 @@
     <footer>
         &copy; 2025 Black Coat Legal Syndicate. All rights reserved.
     </footer>
+
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('nav-menu');
+
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('show');
+        });
+    </script>
 </body>
 </html>
